@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian-dark: #030014;
+  --color-obsidian-light: #110c22;
+  --color-electric-purple: #8b5cf6;
+  --color-cyan-glow: #06b6d4; 
+  --color-vibrant-pink: #ec4899;
+  --color-text-crisp: #ffffff;
+  --color-text-muted: #9ca3af;
+}
+
+@layer base {
+  body {
+    @apply bg-obsidian-dark text-text-crisp antialiased min-h-screen selection:bg-vibrant-pink selection:text-white;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.15), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.15), transparent 25%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-500 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-electric-purple via-vibrant-pink to-electric-purple bg-[length:200%_auto] hover:bg-right text-white font-bold py-3 px-8 rounded-full transition-all duration-500 shadow-[0_0_20px_rgba(236,72,153,0.4)] hover:shadow-[0_0_30px_rgba(236,72,153,0.6)] inline-flex items-center justify-center gap-2;
+  }
+
+  .btn-cyan {
+    @apply bg-gradient-to-r from-cyan-glow to-blue-500 text-white font-bold py-3 px-8 rounded-full transition-all duration-500 shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:shadow-[0_0_30px_rgba(6,182,212,0.6)] hover:scale-105 inline-flex items-center justify-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply bg-white/5 hover:bg-white/10 text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 border border-white/10 hover:border-white/30 backdrop-blur-md inline-flex items-center justify-center gap-2;
+  }
+
+  .input-field {
+    @apply bg-white/5 border border-white/10 rounded-xl px-5 py-3 text-white focus:outline-none focus:border-electric-purple focus:ring-1 focus:ring-electric-purple transition-all duration-300 placeholder:text-zinc-500 w-full backdrop-blur-sm;
+  }
+}
